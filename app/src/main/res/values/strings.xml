@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Task Manager</string>
+    <string name="create_task">Crear Tarea</string>
+    <string name="edit_task">Editar Tarea</string>
+    <string name="delete_task">Eliminar Tarea</string>
+    <string name="save">Guardar</string>
+    <string name="update">Actualizar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm_delete">¿Estás seguro de eliminar esta tarea?</string>
+    <string name="task_created">Tarea creada exitosamente</string>
+    <string name="task_updated">Tarea actualizada exitosamente</string>
+    <string name="task_deleted">Tarea eliminada</string>
+    <string name="title">Título</string>
+    <string name="description">Descripción</string>
+    <string name="type">Tipo</string>
+    <string name="priority">Prioridad</string>
+    <string name="status">Estado</string>
+    <string name="due_date">Fecha límite</string>
+    <string name="title_required">El título es requerido</string>
+    <string name="no_tasks">No hay tareas</string>
+    <string name="all">Todas</string>
+    <string name="pending">Pendiente</string>
+    <string name="in_progress">En Progreso</string>
+    <string name="completed">Completada</string>
+    <string name="high">Alta</string>
+    <string name="medium">Media</string>
+    <string name="low">Baja</string>
+    <string name="personal">Personal</string>
+    <string name="work">Trabajo</string>
+    <string name="study">Estudio</string>
+    <string name="health">Salud</string>
+    <string name="other">Otros</string>
+    <string name="filter_by_status">Filtrar por estado</string>
+    <string name="filter_by_type">Filtrar por tipo</string>
+    <string name="select_date">Seleccionar fecha</string>
+    <string name="task_detail">Detalle de Tarea</string>
+    <string name="overdue">Vencida</string>
+    <string name="created_at">Creada el</string>
+</resources>
