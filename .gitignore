@@ -1,16 +1,50 @@
+# ─── Gradle / Android ───
+.gradle/
+build/
+app/build/
 *.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
 local.properties
-/app/build
-/app/release
+*.log
+
+# ─── IDE ───
+.idea/
+*.idea/*
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.cxx/
+.externalNativeBuild/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+
+# ─── Capturas / builds locales ───
+/captures/
 *.apk
 *.aab
-*.keystore
-*.jks
+
+# ─── SDD / Engram / Gentle AI (no subir) ───
+.atl/
+.opencode/
+openspec/
+**/SKILL.md
+
+# ─── Node.js (para scripts de generación de documentos) ───
+node_modules/
+package.json
+package-lock.json
+
+# ─── Otros proyectos no relacionados ───
+task-manager-project/
+
+# ─── Zips y documentos temporales ───
+*.zip
+*.rar
+*.doc
+*.docx
+*.htm
+*.html

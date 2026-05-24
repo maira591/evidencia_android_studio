@@ -1,0 +1,31 @@
+# ─── Gradle / Android ───
+.gradle/
+build/
+*.iml
+local.properties
+*.log
+
+# ─── IDE ───
+.idea/
+.cxx/
+.externalNativeBuild/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+
+# ─── Capturas / builds locales ───
+captures/
+*.apk
+*.aab
+
+# ─── SDD / Engram / Gentle AI (no subir) ───
+.atl/
+.opencode/
+openspec/
+**/SKILL.md
+
+# ─── Node.js (para scripts de generación de documentos) ───
+node_modules/
+package.json
+package-lock.json
