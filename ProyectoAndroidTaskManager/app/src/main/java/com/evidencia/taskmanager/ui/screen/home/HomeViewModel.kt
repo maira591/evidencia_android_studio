@@ -48,7 +48,6 @@ class HomeViewModel(
 
     init {
         loadTasks()
-        loadCounts()
     }
 
     private fun loadTasks() {
@@ -58,6 +57,9 @@ class HomeViewModel(
                 _searchQuery,
                 taskRepository.getAllTasks()
             ) { filter, query, allTasks ->
+                val pendingCount = allTasks.count { !it.isCompleted }
+                val completedCount = allTasks.count { it.isCompleted }
+
                 val filtered = when (filter) {
                     TaskFilter.ALL -> allTasks
                     TaskFilter.PENDING -> allTasks.filter { !it.isCompleted }
@@ -74,20 +76,11 @@ class HomeViewModel(
                     tasks = searched,
                     isLoading = false,
                     selectedFilter = filter,
-                    searchQuery = query
+                    searchQuery = query,
+                    pendingCount = pendingCount,
+                    completedCount = completedCount
                 )
             }.collect {}
-        }
-    }
-
-    private fun loadCounts() {
-        viewModelScope.launch {
-            val pending = taskRepository.getPendingTaskCount()
-            val completed = taskRepository.getCompletedTaskCount()
-            _uiState.value = _uiState.value.copy(
-                pendingCount = pending,
-                completedCount = completed
-            )
         }
     }
 
@@ -102,14 +95,12 @@ class HomeViewModel(
     fun toggleTaskCompletion(task: Task) {
         viewModelScope.launch {
             taskRepository.updateTask(task.copy(isCompleted = !task.isCompleted))
-            loadCounts()
         }
     }
 
     fun deleteTask(task: Task) {
         viewModelScope.launch {
             taskRepository.deleteTask(task)
-            loadCounts()
         }
     }
 

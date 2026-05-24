@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -111,7 +112,11 @@ fun AddEditTaskScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),
-                maxLines = 5
+                maxLines = 5,
+                isError = uiState.descriptionError != null,
+                supportingText = uiState.descriptionError?.let { error ->
+                    { Text(text = error, color = MaterialTheme.colorScheme.error) }
+                }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -189,7 +194,34 @@ fun AddEditTaskScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            if (uiState.dueDateError != null) {
+                Text(
+                    text = uiState.dueDateError!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+
+            if (uiState.isEditing) {
+                Spacer(modifier = Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = uiState.isCompleted,
+                        onCheckedChange = { viewModel.toggleCompletion() }
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Tarea completada",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Botón Guardar
             Button(
